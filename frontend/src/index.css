@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:           #F0F4F8;
+    --panel:        #FFFFFF;
+    --border:       #E2E8F0;
+    --shadow:       0 1px 3px rgba(0,0,0,0.08);
+    --navy:         #1E3A5F;
+    --blue:         #2563EB;
+    --violet:       #7C3AED;
+    --green:        #059669;
+    --red:          #DC2626;
+    --text:         #0F172A;
+    --text2:        #475569;
+    --muted:        #94A3B8;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-white border border-slate-200 rounded-lg shadow-sm;
+    box-shadow: var(--shadow);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-blue-600 text-white font-semibold
+           rounded-md px-4 py-2 text-sm transition-all hover:bg-blue-700
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center bg-white text-slate-700 font-semibold
+           border border-slate-200 rounded-md px-4 py-2 text-sm transition-all
+           hover:bg-slate-50 hover:border-slate-300
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center bg-red-600 text-white font-semibold
+           rounded-md px-4 py-2 text-sm transition-all hover:bg-red-700;
+  }
+
+  /* Tab button */
+  .tab-btn {
+    @apply px-4 py-2 text-sm font-medium text-slate-500 border-b-2 border-transparent
+           transition-all hover:text-slate-800 hover:border-slate-300;
+  }
+  .tab-btn.active {
+    @apply text-blue-600 border-blue-600;
+  }
+
+  /* Panel header */
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-2.5 border-b border-slate-100
+           bg-slate-50/80 text-xs font-bold text-slate-500 uppercase tracking-widest;
+  }
+
+  /* Mono text */
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Loading spinner */
+  .spinner {
+    @apply w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
+
+  /* Hide scrollbar but keep scrollable */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

@@ -1,0 +1,1 @@
+[{"epoch": 1, "total_loss": 185.2094, "recon_loss": 184.5941, "kl_loss": 12.3052, "beta": 0.05}, {"epoch": 2, "total_loss": 112.9146, "recon_loss": 112.1255, "kl_loss": 7.8912, "beta": 0.1}, {"epoch": 3, "total_loss": 104.8084, "recon_loss": 103.7258, "kl_loss": 7.2173, "beta": 0.15}]
