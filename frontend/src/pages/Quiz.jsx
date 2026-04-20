@@ -187,25 +187,25 @@ export default function Quiz() {
   // ── Start screen ─────────────────────────────────────────────────────────
   if (!started) {
     return (
-      <div className="h-full overflow-y-auto custom-scrollbar bg-slate-50 flex items-center justify-center p-6">
+      <div className="h-full overflow-y-auto custom-scrollbar bg-[var(--bg-primary)] flex items-center justify-center p-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           className="card p-8 w-full max-w-md text-center"
         >
           <div className="text-5xl mb-4">🎓</div>
-          <h1 className="text-2xl font-extrabold text-slate-900 mb-2">Knowledge Assessment</h1>
-          <p className="text-slate-500 text-sm mb-7">
+          <h1 className="text-2xl font-extrabold text-white mb-2">Knowledge Assessment</h1>
+          <p className="text-[var(--text-secondary)] text-sm mb-7">
             8 multiple-choice questions · Pass = 6 correct · PDF certificate on completion
           </p>
           <div className="text-left mb-5">
-            <label className="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-widest">
+            <label className="block text-xs font-bold text-[var(--text-secondary)] mb-2 uppercase tracking-widest">
               Your name (for certificate)
             </label>
             <input
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Enter your full name…"
-              className="w-full rounded-lg px-4 py-3 text-sm border border-slate-200 text-slate-800
+              className="w-full rounded-lg px-4 py-3 text-sm border border-[var(--border-subtle)] text-white
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
                          placeholder:text-slate-300 transition-all"
             />
@@ -226,7 +226,7 @@ export default function Quiz() {
   if (done) {
     const pass = score >= 6;
     return (
-      <div className="h-full overflow-y-auto custom-scrollbar bg-slate-50 p-6">
+      <div className="h-full overflow-y-auto custom-scrollbar bg-[var(--bg-primary)] p-6">
         <div className="max-w-2xl mx-auto space-y-5">
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
@@ -234,13 +234,13 @@ export default function Quiz() {
             style={{ borderTop: `4px solid ${pass ? '#2563EB' : '#DC2626'}` }}
           >
             <div className="text-5xl mb-3">{pass ? '🏆' : '📚'}</div>
-            <h1 className={`text-2xl font-extrabold mb-1 ${pass ? 'text-blue-600' : 'text-red-600'}`}>
+            <h1 className={`text-2xl font-extrabold mb-1 ${pass ? 'text-[var(--accent-cyan)]' : 'text-rose-400'}`}>
               {pass ? 'Congratulations!' : 'Keep Exploring!'}
             </h1>
-            <div className={`text-5xl font-black mono my-4 ${pass ? 'text-blue-600' : 'text-red-600'}`}>
+            <div className={`text-5xl font-black mono my-4 ${pass ? 'text-[var(--accent-cyan)]' : 'text-rose-400'}`}>
               {score} / {QUESTIONS.length}
             </div>
-            <p className="text-slate-500 text-sm">
+            <p className="text-[var(--text-secondary)] text-sm">
               {pass
                 ? `Well done, ${name}! You've mastered the fundamentals of Variational Autoencoders.`
                 : `You need ${6 - score} more correct to pass. Review the Theory section and try again.`}
@@ -255,7 +255,7 @@ export default function Quiz() {
 
           {/* Answer review */}
           <div className="card p-5">
-            <h2 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <h2 className="font-bold text-white mb-4 flex items-center gap-2">
               <span>📋</span> Answer Review
             </h2>
             <div className="space-y-3">
@@ -264,18 +264,18 @@ export default function Quiz() {
                 const correct = userAns === qq.ans;
                 return (
                   <div key={i}
-                    className={`p-4 rounded-lg border-l-4 ${correct ? 'border-l-green-500 bg-green-50/50' : 'border-l-red-500 bg-red-50/30'}`}>
+                    className={`p-4 rounded-lg border-l-4 ${correct ? 'border-l-green-500 bg-[var(--accent-green)]/10/50' : 'border-l-red-500 bg-rose-500/10/30'}`}>
                     <div className="flex gap-2 mb-1.5">
-                      <span className={`font-bold text-sm flex-shrink-0 ${correct ? 'text-green-600' : 'text-red-600'}`}>
+                      <span className={`font-bold text-sm flex-shrink-0 ${correct ? 'text-[var(--accent-green)]' : 'text-rose-400'}`}>
                         {correct ? '✓' : '✗'}
                       </span>
-                      <span className="font-semibold text-slate-800 text-sm">{qq.q}</span>
+                      <span className="font-semibold text-white text-sm">{qq.q}</span>
                     </div>
                     {!correct && (
                       <div className="ml-5 mt-2 space-y-1.5 text-xs">
-                        <div className="text-green-600 font-medium">✓ {qq.opts[qq.ans]}</div>
-                        <div className="text-red-500 font-medium line-through opacity-70">✗ {qq.opts[userAns]}</div>
-                        <div className="text-slate-500 mt-2 pt-2 border-t border-slate-100">
+                        <div className="text-[var(--accent-green)] font-medium">✓ {qq.opts[qq.ans]}</div>
+                        <div className="text-rose-500 font-medium line-through opacity-70">✗ {qq.opts[userAns]}</div>
+                        <div className="text-[var(--text-secondary)] mt-2 pt-2 border-t border-[var(--border-subtle)]">
                           💡 {qq.explain}
                         </div>
                       </div>
@@ -299,14 +299,14 @@ export default function Quiz() {
   const progress = (current / QUESTIONS.length) * 100;
 
   return (
-    <div className="h-full overflow-y-auto custom-scrollbar bg-slate-50 p-6 flex flex-col items-center">
+    <div className="h-full overflow-y-auto custom-scrollbar bg-[var(--bg-primary)] p-6 flex flex-col items-center">
       <div className="w-full max-w-xl py-6">
 
         {/* Progress bar */}
         <div className="mb-8">
-          <div className="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+          <div className="flex justify-between text-xs font-semibold text-[var(--text-secondary)] mb-2">
             <span>Question {current + 1} of {QUESTIONS.length}</span>
-            <span className="text-blue-600">{Object.keys(answers).length} answered</span>
+            <span className="text-[var(--accent-cyan)]">{Object.keys(answers).length} answered</span>
           </div>
           <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
             <motion.div
@@ -330,7 +330,7 @@ export default function Quiz() {
               <div className="text-[10px] font-bold text-blue-500 uppercase tracking-widest mb-2">
                 Question {current + 1}
               </div>
-              <p className="text-slate-800 font-semibold leading-relaxed">{q.q}</p>
+              <p className="text-white font-semibold leading-relaxed">{q.q}</p>
             </div>
 
             {/* Options */}
@@ -338,11 +338,11 @@ export default function Quiz() {
               {q.opts.map((opt, i) => {
                 const isChosen  = chosen === i;
                 const isCorrect = q.ans === i;
-                let cls = 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300 cursor-pointer';
+                let cls = 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] hover:bg-[var(--bg-primary)] hover:border-slate-300 cursor-pointer';
                 if (locked) {
-                  if (isCorrect) cls = 'bg-green-50 border-green-400 cursor-default';
-                  else if (isChosen) cls = 'bg-red-50 border-red-400 cursor-default opacity-80';
-                  else cls = 'bg-white border-slate-100 cursor-default opacity-50';
+                  if (isCorrect) cls = 'bg-[var(--accent-green)]/10 border-green-400 cursor-default';
+                  else if (isChosen) cls = 'bg-rose-500/10 border-red-400 cursor-default opacity-80';
+                  else cls = 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] cursor-default opacity-50';
                 }
                 return (
                   <button
@@ -351,14 +351,14 @@ export default function Quiz() {
                     disabled={locked}
                     className={`w-full text-left px-4 py-3.5 rounded-lg border-2 text-sm font-medium transition-all flex items-center gap-3 ${cls}`}
                   >
-                    <span className="text-slate-400 font-bold mono w-5 flex-shrink-0">
+                    <span className="text-[var(--text-dim)] font-bold mono w-5 flex-shrink-0">
                       {String.fromCharCode(65 + i)}.
                     </span>
-                    <span className={`flex-1 ${isCorrect && locked ? 'text-green-700 font-semibold' : isChosen && !isCorrect && locked ? 'text-red-700' : 'text-slate-700'}`}>
+                    <span className={`flex-1 ${isCorrect && locked ? 'text-[var(--accent-green)] font-semibold' : isChosen && !isCorrect && locked ? 'text-red-700' : 'text-[var(--text-primary)]'}`}>
                       {opt}
                     </span>
-                    {locked && isCorrect && <span className="text-green-600 font-bold">✓</span>}
-                    {locked && isChosen && !isCorrect && <span className="text-red-500 font-bold">✗</span>}
+                    {locked && isCorrect && <span className="text-[var(--accent-green)] font-bold">✓</span>}
+                    {locked && isChosen && !isCorrect && <span className="text-rose-500 font-bold">✗</span>}
                   </button>
                 );
               })}
@@ -369,12 +369,12 @@ export default function Quiz() {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="card p-4 bg-blue-50 border-blue-100"
+                className="card p-4 bg-[var(--accent-cyan)]/10 border-blue-100"
               >
-                <p className="text-xs font-bold text-blue-600 mb-1 flex items-center gap-1.5">
+                <p className="text-xs font-bold text-[var(--accent-cyan)] mb-1 flex items-center gap-1.5">
                   💡 Explanation
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed">{q.explain}</p>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{q.explain}</p>
               </motion.div>
             )}
           </motion.div>

@@ -9,7 +9,7 @@ function PixelCanvas({ pixels, scale = 3, className = '' }) {
   const ref = useCallback(canvas => {
     if (canvas && pixels) renderPixels(canvas, pixels, scale);
   }, [pixels, scale]);
-  if (!pixels) return <div className="bg-slate-100 rounded" style={{ width: 28 * scale, height: 28 * scale }} />;
+  if (!pixels) return <div className="bg-[var(--bg-secondary)] rounded" style={{ width: 28 * scale, height: 28 * scale }} />;
   return <canvas ref={ref} className={`block ${className}`}
     style={{ imageRendering: 'pixelated', width: 28 * scale, height: 28 * scale }} />;
 }
@@ -99,7 +99,7 @@ function DrawPad({ onResult, beta }) {
 
   return (
     <div className="card p-4">
-      <div className="text-xs font-bold text-slate-700 mb-3 flex items-center gap-2">
+      <div className="text-xs font-bold text-[var(--text-primary)] mb-3 flex items-center gap-2">
         ✏️ Draw a digit — click Detect
       </div>
       <div className="flex gap-4 items-start flex-wrap">
@@ -111,7 +111,7 @@ function DrawPad({ onResult, beta }) {
             onMouseMove={draw}
             onMouseUp={() => { drawing.current = false; }}
             onMouseLeave={() => { drawing.current = false; }}
-            className="rounded-lg border-2 border-slate-300 cursor-crosshair"
+            className="rounded-lg border-2 border-[var(--border-subtle)] cursor-crosshair"
             style={{ background: '#000', display: 'block' }}
           />
           <div className="flex gap-2 mt-2">
@@ -124,32 +124,32 @@ function DrawPad({ onResult, beta }) {
 
         {result && !result.error && (
           <motion.div initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col gap-3">
-            <div className={`px-4 py-2 rounded-lg font-bold text-sm text-center ${isAnomaly ? 'bg-red-50 border border-red-200 text-red-600' : 'bg-green-50 border border-green-200 text-green-700'}`}>
+            <div className={`px-4 py-2 rounded-lg font-bold text-sm text-center ${isAnomaly ? 'bg-rose-500/10 border border-rose-500/30 text-rose-400' : 'bg-[var(--accent-green)]/10 border border-[var(--accent-green)]/30 text-[var(--accent-green)]'}`}>
               {isAnomaly ? '⚠ ANOMALY' : '✓ NORMAL'}
             </div>
             <div className="text-xs space-y-1.5">
               {[
-                { label: 'Recon Loss', val: result.recon_loss?.toFixed(1), color: isAnomaly ? 'text-red-600' : 'text-green-600' },
-                { label: 'KL Loss',   val: result.kl_loss?.toFixed(2), color: 'text-violet-600' },
-                { label: 'Score',     val: result.anomaly_score?.toFixed(1), color: isAnomaly ? 'text-red-600' : 'text-slate-700' },
-                { label: 'μ',         val: result.mu ? `[${result.mu[0]?.toFixed(2)}, ${result.mu[1]?.toFixed(2)}]` : '—', color: 'text-blue-600' },
+                { label: 'Recon Loss', val: result.recon_loss?.toFixed(1), color: isAnomaly ? 'text-rose-400' : 'text-[var(--accent-green)]' },
+                { label: 'KL Loss',   val: result.kl_loss?.toFixed(2), color: 'text-[var(--accent-violet)]' },
+                { label: 'Score',     val: result.anomaly_score?.toFixed(1), color: isAnomaly ? 'text-rose-400' : 'text-[var(--text-primary)]' },
+                { label: 'μ',         val: result.mu ? `[${result.mu[0]?.toFixed(2)}, ${result.mu[1]?.toFixed(2)}]` : '—', color: 'text-[var(--accent-cyan)]' },
               ].map(({ label, val, color }) => (
                 <div key={label} className="flex gap-3 justify-between">
-                  <span className="text-slate-500">{label}:</span>
+                  <span className="text-[var(--text-secondary)]">{label}:</span>
                   <span className={`mono font-bold ${color}`}>{val}</span>
                 </div>
               ))}
             </div>
             {result.reconstructed && (
               <div>
-                <div className="text-[10px] text-slate-400 mb-1">Reconstruction</div>
+                <div className="text-[10px] text-[var(--text-dim)] mb-1">Reconstruction</div>
                 <PixelCanvas pixels={result.reconstructed} scale={3} className="rounded" />
               </div>
             )}
           </motion.div>
         )}
         {result?.error && (
-          <p className="text-xs text-red-500">{result.error}</p>
+          <p className="text-xs text-rose-500">{result.error}</p>
         )}
       </div>
     </div>
@@ -183,13 +183,13 @@ function ReconstructionTab({ beta }) {
       {/* Metrics summary */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: 'Avg Recon Loss', val: avgRecon, color: 'text-green-600' },
-          { label: 'Avg KL Loss',   val: avgKL,    color: 'text-violet-600' },
-          { label: 'Samples shown', val: data.length, color: 'text-blue-600' },
+          { label: 'Avg Recon Loss', val: avgRecon, color: 'text-[var(--accent-green)]' },
+          { label: 'Avg KL Loss',   val: avgKL,    color: 'text-[var(--accent-violet)]' },
+          { label: 'Samples shown', val: data.length, color: 'text-[var(--accent-cyan)]' },
         ].map(({ label, val, color }) => (
           <div key={label} className="card p-3 text-center">
             <div className={`text-xl font-black mono ${color}`}>{val}</div>
-            <div className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">{label}</div>
+            <div className="text-[10px] text-[var(--text-dim)] uppercase tracking-widest mt-1">{label}</div>
           </div>
         ))}
       </div>
@@ -205,17 +205,17 @@ function ReconstructionTab({ beta }) {
           >
             <div className="flex gap-1.5 justify-center mb-1.5">
               <PixelCanvas pixels={s.original}      scale={2} className="rounded" />
-              <PixelCanvas pixels={s.reconstructed} scale={2} className="rounded border-l-2 border-blue-200" />
+              <PixelCanvas pixels={s.reconstructed} scale={2} className="rounded border-l-2 border-blue-500/30" />
             </div>
-            <div className="text-[9px] text-slate-400 text-center mono">
+            <div className="text-[9px] text-[var(--text-dim)] text-center mono">
               Digit {s.label} · L={s.recon_loss?.toFixed(0)}
             </div>
             {expanded === i && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
-                className="mt-2 text-[9px] space-y-0.5 text-slate-500 border-t border-slate-100 pt-2">
-                <div>Recon: <span className="text-green-600 font-bold mono">{s.recon_loss?.toFixed(2)}</span></div>
-                <div>KL: <span className="text-violet-600 font-bold mono">{s.kl_loss?.toFixed(3)}</span></div>
-                <div>μ: <span className="font-mono text-blue-600">[{s.mu?.[0]?.toFixed(2)},{s.mu?.[1]?.toFixed(2)}]</span></div>
+                className="mt-2 text-[9px] space-y-0.5 text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-2">
+                <div>Recon: <span className="text-[var(--accent-green)] font-bold mono">{s.recon_loss?.toFixed(2)}</span></div>
+                <div>KL: <span className="text-[var(--accent-violet)] font-bold mono">{s.kl_loss?.toFixed(3)}</span></div>
+                <div>μ: <span className="font-mono text-[var(--accent-cyan)]">[{s.mu?.[0]?.toFixed(2)},{s.mu?.[1]?.toFixed(2)}]</span></div>
               </motion.div>
             )}
           </motion.div>
@@ -255,7 +255,7 @@ function LatentAtlasTab({ beta }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[var(--text-secondary)]">
           20×20 grid of decoded images across the latent space (z₀,z₁ ∈ [−3, 3])
         </p>
         <button onClick={() => setZoom(z => !z)} className="btn-secondary text-xs px-3 py-1.5">
@@ -265,7 +265,7 @@ function LatentAtlasTab({ beta }) {
 
       <div className="relative overflow-auto" style={{ maxHeight: '480px' }}>
         <div
-          className="grid border border-slate-200 rounded overflow-hidden transition-transform origin-top-left"
+          className="grid border border-[var(--border-subtle)] rounded overflow-hidden transition-transform origin-top-left"
           style={{
             gridTemplateColumns: `repeat(${n}, 1fr)`,
             gap: 1,
@@ -291,11 +291,11 @@ function LatentAtlasTab({ beta }) {
       </div>
 
       {hovered && (
-        <div className="card p-3 text-xs text-slate-500 flex items-center gap-3">
+        <div className="card p-3 text-xs text-[var(--text-secondary)] flex items-center gap-3">
           <PixelCanvas pixels={hovered.image} scale={4} className="rounded shadow" />
           <div>
-            <div className="font-bold text-slate-700">Decoded from z = [{hovered.z0?.toFixed(2)}, {hovered.z1?.toFixed(2)}]</div>
-            <div className="text-slate-400 mt-1">This is what the VAE decoder generates from this latent coordinate</div>
+            <div className="font-bold text-[var(--text-primary)]">Decoded from z = [{hovered.z0?.toFixed(2)}, {hovered.z1?.toFixed(2)}]</div>
+            <div className="text-[var(--text-dim)] mt-1">This is what the VAE decoder generates from this latent coordinate</div>
           </div>
         </div>
       )}
@@ -331,7 +331,7 @@ function AnomalyTab({ beta }) {
 
         {/* Left: gallery */}
         <div className="flex-shrink-0 w-full sm:w-auto">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">
+          <div className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-widest mb-2">
             Sample Gallery
           </div>
           <div className="grid grid-cols-5 gap-1.5" style={{ maxWidth: 280 }}>
@@ -351,7 +351,7 @@ function AnomalyTab({ beta }) {
               </button>
             ))}
           </div>
-          <div className="flex gap-3 mt-2 text-[10px] text-slate-500">
+          <div className="flex gap-3 mt-2 text-[10px] text-[var(--text-secondary)]">
             <span className="flex items-center gap-1"><span className="w-2 h-2 bg-green-400 rounded-full inline-block"/>Normal</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 bg-red-400 rounded-full inline-block"/>Anomaly</span>
           </div>
@@ -371,7 +371,7 @@ function AnomalyTab({ beta }) {
               ].map(({ label, img }) => (
                 <div key={label} className="card p-2 text-center">
                   <div className="flex justify-center mb-2">{img}</div>
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest">{label}</div>
+                  <div className="text-[10px] text-[var(--text-dim)] uppercase tracking-widest">{label}</div>
                 </div>
               ))}
             </div>
@@ -379,8 +379,8 @@ function AnomalyTab({ beta }) {
             {/* Verdict badge */}
             <div className={`rounded-lg p-3 font-bold text-center text-sm ${
               selected.is_anomaly
-                ? 'bg-red-50 border border-red-200 text-red-600'
-                : 'bg-green-50 border border-green-200 text-green-700'
+                ? 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
+                : 'bg-[var(--accent-green)]/10 border border-[var(--accent-green)]/30 text-[var(--accent-green)]'
             }`}>
               {selected.is_anomaly ? '⚠ ANOMALY DETECTED' : '✓ NORMAL (in-distribution)'}
               <div className="text-xs font-normal mt-0.5 opacity-70">Digit: {selected.label}</div>
@@ -388,14 +388,14 @@ function AnomalyTab({ beta }) {
 
             {/* Score gauge */}
             <div className="card p-3">
-              <div className="text-xs font-bold text-slate-500 mb-2">Anomaly Score</div>
-              <div className="relative h-4 bg-slate-100 rounded-full overflow-hidden">
+              <div className="text-xs font-bold text-[var(--text-secondary)] mb-2">Anomaly Score</div>
+              <div className="relative h-4 bg-[var(--bg-secondary)] rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${selected.is_anomaly ? 'bg-red-500' : 'bg-green-500'}`}
+                  className={`h-full rounded-full transition-all ${selected.is_anomaly ? 'bg-rose-500/100' : 'bg-[var(--accent-green)]/100'}`}
                   style={{ width: `${Math.min(100, (selected.anomaly_score / maxScore) * 100)}%` }}
                 />
               </div>
-              <div className="text-xs mono font-bold mt-1.5 text-slate-700">
+              <div className="text-xs mono font-bold mt-1.5 text-[var(--text-primary)]">
                 {selected.anomaly_score?.toFixed(1)}
               </div>
             </div>
@@ -403,10 +403,10 @@ function AnomalyTab({ beta }) {
             {/* Comparison table */}
             <div className="card overflow-hidden text-xs">
               <table className="w-full">
-                <thead className="bg-slate-50 border-b border-slate-100">
+                <thead className="bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
                   <tr>
                     {['Metric', 'This Sample', 'Status'].map(h => (
-                      <th key={h} className="text-left px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{h}</th>
+                      <th key={h} className="text-left px-3 py-2 text-[10px] font-bold text-[var(--text-dim)] uppercase tracking-widest">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -416,11 +416,11 @@ function AnomalyTab({ beta }) {
                     { metric: 'KL Loss',   val: selected.kl_loss?.toFixed(2),    high: selected.kl_loss > 10 },
                     { metric: 'Score',     val: selected.anomaly_score?.toFixed(1), high: selected.is_anomaly },
                   ].map(({ metric, val, high }) => (
-                    <tr key={metric} className="border-b border-slate-50">
-                      <td className="px-3 py-2 text-slate-500">{metric}</td>
-                      <td className={`px-3 py-2 mono font-bold ${high ? 'text-red-600' : 'text-green-600'}`}>{val}</td>
+                    <tr key={metric} className="border-b border-[var(--border-subtle)]">
+                      <td className="px-3 py-2 text-[var(--text-secondary)]">{metric}</td>
+                      <td className={`px-3 py-2 mono font-bold ${high ? 'text-rose-400' : 'text-[var(--accent-green)]'}`}>{val}</td>
                       <td className="px-3 py-2">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${high ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${high ? 'bg-rose-500/10 text-rose-400' : 'bg-[var(--accent-green)]/10 text-[var(--accent-green)]'}`}>
                           {high ? 'HIGH' : 'OK'}
                         </span>
                       </td>
@@ -499,7 +499,7 @@ function InterpolationTab({ beta }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-[var(--text-secondary)]">
         Select two samples (A and B), then click Interpolate to morph between them in latent space.
       </p>
 
@@ -510,7 +510,7 @@ function InterpolationTab({ beta }) {
           const setSelected = li === 0 ? setPtA : setPtB;
           return (
             <div key={label} className="card p-3">
-              <div className={`text-xs font-bold mb-2 ${li === 0 ? 'text-blue-600' : 'text-violet-600'}`}>
+              <div className={`text-xs font-bold mb-2 ${li === 0 ? 'text-[var(--accent-cyan)]' : 'text-[var(--accent-violet)]'}`}>
                 Point {label} {selected ? `— Digit ${selected.label}` : '(click a sample)'}
               </div>
               <div className="flex flex-wrap gap-1">
@@ -520,8 +520,8 @@ function InterpolationTab({ beta }) {
                     onClick={() => setSelected(s)}
                     className={`border-2 rounded transition-all ${
                       selected?.index === s.index
-                        ? li === 0 ? 'border-blue-500' : 'border-violet-500'
-                        : 'border-slate-200 hover:border-slate-400'
+                        ? li === 0 ? 'border-blue-500' : 'border-[var(--accent-violet)]'
+                        : 'border-[var(--border-subtle)] hover:border-slate-400'
                     }`}
                   >
                     <PixelCanvas pixels={s.original} scale={2} className="block rounded" />
@@ -554,17 +554,17 @@ function InterpolationTab({ beta }) {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
           {/* Main preview */}
           <div className="flex items-center justify-center gap-4">
-            <div className="card p-2 border-blue-200">
+            <div className="card p-2 border-blue-500/30">
               <PixelCanvas pixels={ptA?.original} scale={3} />
-              <div className="text-[10px] text-center mt-1 text-blue-600 font-bold">A</div>
+              <div className="text-[10px] text-center mt-1 text-[var(--accent-cyan)] font-bold">A</div>
             </div>
-            <div className="card p-2 shadow-lg border-blue-300">
+            <div className="card p-2 shadow-lg border-[var(--accent-cyan)]">
               <PixelCanvas pixels={frames[animIdx]?.image} scale={4} />
-              <div className="text-[10px] text-center mt-1 mono text-slate-500">t = {frames[animIdx]?.t?.toFixed(1)}</div>
+              <div className="text-[10px] text-center mt-1 mono text-[var(--text-secondary)]">t = {frames[animIdx]?.t?.toFixed(1)}</div>
             </div>
-            <div className="card p-2 border-violet-200">
+            <div className="card p-2 border-[var(--accent-violet)]/30">
               <PixelCanvas pixels={ptB?.original} scale={3} />
-              <div className="text-[10px] text-center mt-1 text-violet-600 font-bold">B</div>
+              <div className="text-[10px] text-center mt-1 text-[var(--accent-violet)] font-bold">B</div>
             </div>
           </div>
 
@@ -573,15 +573,15 @@ function InterpolationTab({ beta }) {
             <div className="flex gap-1.5 overflow-x-auto no-scrollbar justify-center">
               {frames.map((f, i) => (
                 <button key={i} onClick={() => { setAnimIdx(i); setAnimating(false); }}
-                  className={`flex-shrink-0 border-2 rounded transition-all ${i === animIdx ? 'border-blue-500' : 'border-transparent hover:border-slate-300'}`}>
+                  className={`flex-shrink-0 border-2 rounded transition-all ${i === animIdx ? 'border-blue-500' : 'border-transparent hover:border-[var(--border-subtle)]'}`}>
                   <PixelCanvas pixels={f.image} scale={2} className="block rounded" />
                 </button>
               ))}
             </div>
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1 px-1 font-medium">
-              <span className="text-blue-500">A</span>
+            <div className="flex justify-between text-[10px] text-[var(--text-dim)] mt-1 px-1 font-medium">
+              <span className="text-[var(--accent-cyan)]">A</span>
               <span>Interpolation Path (10 steps)</span>
-              <span className="text-violet-500">B</span>
+              <span className="text-[var(--accent-violet)]">B</span>
             </div>
           </div>
         </motion.div>
@@ -605,15 +605,15 @@ export default function Analysis() {
   const { beta } = useBeta();
 
   return (
-    <div className="h-full flex flex-col bg-slate-50">
+    <div className="h-full flex flex-col bg-[var(--bg-primary)]">
       
       {/* Beta Banner */}
-      <div className="flex-shrink-0 bg-blue-600 text-white text-center py-1 text-xs font-bold font-mono shadow-inner border-b border-blue-500">
+      <div className="flex-shrink-0 bg-[var(--accent-cyan)] text-black text-white text-center py-1 text-xs font-bold font-mono shadow-inner border-b border-blue-500">
         Currently analyzing β={beta} model
       </div>
 
       {/* Tab bar */}
-      <div className="flex-shrink-0 bg-white border-b border-slate-200 px-6 overflow-x-auto no-scrollbar">
+      <div className="flex-shrink-0 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)] px-6 overflow-x-auto no-scrollbar">
         <div className="flex gap-0">
           {TABS.map(t => (
             <button
@@ -638,7 +638,7 @@ export default function Analysis() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
             >
-              <h2 className="text-lg font-bold text-slate-800 mb-5">
+              <h2 className="text-lg font-bold text-[var(--text-primary)] mb-5">
                 {TABS.find(t2 => t2.id === tab)?.label}
               </h2>
               {tab === 'recon'   && <ReconstructionTab beta={beta} />}
